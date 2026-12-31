@@ -1,5 +1,4 @@
-<!DOCTYPE html>）
-<!DOCTYPE html>
+<!DOCTYPE <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -36,6 +35,32 @@ p.desc{color:#9aa3bd;margin-bottom:16px}
 .contact a{display:flex;align-items:center;gap:14px;padding:16px 18px;margin-top:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);color:#e8ecf8;text-decoration:none}
 .contact small{display:block;color:#9aa3bd;font-size:12px}
 footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 0;text-align:center;color:#8b93ad;font-size:13px}
+
+/* 音乐按钮 */
+#bgm-btn{
+  position:fixed;
+  right:16px;
+  bottom:calc(20px + env(safe-area-inset-bottom));
+  z-index:999;
+  width:48px;height:48px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  color:#e8ecf8;
+  font-size:20px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .2s,background .2s,border-color .2s;
+}
+#bgm-btn:active{transform:scale(.92)}
+#bgm-btn.playing{
+  color:#6ea8fe;
+  border-color:rgba(110,168,254,.55);
+  background:rgba(110,168,254,.14);
+}
 </style>
 </head>
 <body>
@@ -83,7 +108,7 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 0;text-align:cent
   <div class="wrap contact">
     <div class="label">CONTACT</div>
     <h2>联系我</h2>
-    <a href="mailto:hello@example.com"><span>📧</span><div><strong>邮箱</strong><small>3094863193@qq.com</small></div></a>
+    <a href="mailto:3094863193@qq.com"><span>📧</span><div><strong>邮箱</strong><small>3094863193@qq.com</small></div></a>
     <a href="https://github.com/AIO1966" target="_blank" rel="noopener"><span>🐙</span><div><strong>GitHub</strong><small>github.com/AIO1966</small></div></a>
     <a href="#"><span>💬</span><div><strong>微信</strong><small>your-wechat</small></div></a>
   </div>
@@ -91,11 +116,107 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 0;text-align:cent
 
 <footer>© 2026 L · 用代码和热爱搭建</footer>
 
+<audio id="bgm" src="music.mp3" loop preload="metadata"></audio>
+<button id="bgm-btn" aria-label="播放或暂停音乐">🎵</button>
+
 <script>
+/* ================= 音乐控制 ================= */
+(() => {
+  const bgm = document.getElementById('bgm');
+  const btn = document.getElementById('bgm-btn');
+
+  let audioCtx = null;
+  let ambTimer = null;
+  let mp3Ok = true;
+  let isPlaying = false;
+
+  bgm.addEventListener('error', () => { mp3Ok = false; });
+
+  function ensureCtx() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    return audioCtx;
+  }
+
+  function playNote() {
+    const ctx = audioCtx;
+    if (!ctx || ctx.state === 'suspended') return;
+
+    const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
+    const freq = notes[Math.floor(Math.random() * notes.length)];
+    const now = ctx.currentTime;
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.055, now + 0.18);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + 2.8);
+  }
+
+  function startAmbient() {
+    const ctx = ensureCtx();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    playNote();
+    clearInterval(ambTimer);
+    ambTimer = setInterval(playNote, 900);
+  }
+
+  function stopAmbient() {
+    clearInterval(ambTimer);
+    ambTimer = null;
+  }
+
+  function setUI(playing) {
+    isPlaying = playing;
+    btn.classList.toggle('playing', playing);
+    btn.textContent = playing ? '⏸' : '🎵';
+  }
+
+  btn.addEventListener('click', async () => {
+    const ctx = ensureCtx();
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+
+    if (isPlaying) {
+      bgm.pause();
+      stopAmbient();
+      setUI(false);
+      return;
+    }
+
+    if (mp3Ok) {
+      try {
+        await bgm.play();
+        stopAmbient();
+        setUI(true);
+        return;
+      } catch (e) {
+        mp3Ok = false;
+      }
+    }
+
+    startAmbient();
+    setUI(true);
+  });
+})();
+
+/* ================= 星空背景 ================= */
 (() => {
   const canvas = document.getElementById('sky');
   const ctx = canvas.getContext('2d');
   let W, H, DPR, stars = [], meteors = [], bg;
+
   const sprites = [210, 200, 265, 45].map(hue => {
     const c = document.createElement('canvas');
     c.width = c.height = 64;
@@ -116,10 +237,12 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 0;text-align:cent
     canvas.width = W * DPR;
     canvas.height = H * DPR;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
     bg = ctx.createLinearGradient(0, 0, 0, H);
     bg.addColorStop(0, '#070b1c');
     bg.addColorStop(.6, '#05070f');
     bg.addColorStop(1, '#0a0e20');
+
     const count = Math.floor(W * H / 2200);
     stars = Array.from({ length: count }, () => {
       const d = Math.random();
