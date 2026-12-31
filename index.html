@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070b1c">
+<title>张三 · 个人主页</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:#070b1c;color:#e8ecf8;line-height:1.7;overflow-x:hidden;
+}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px}
+.hero{
+  min-height:100vh;min-height:100svh;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;position:relative;
+}
+.badge{
+  display:inline-block;padding:6px 14px;margin-bottom:20px;
+  border:1px solid rgba(255,255,255,.12);border-radius:999px;
+  font-size:13px;color:#9aa3bd;background:rgba(255,255,255,.04);
+}
+h1{
+  font-size:clamp(34px,9vw,58px);line-height:1.15;margin-bottom:16px;font-weight:800;
+  background:linear-gradient(135deg,#fff,#9db8ff,#a78bfa);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{color:#9aa3bd;font-size:clamp(15px,3.8vw,18px);margin-bottom:30px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{
+  padding:12px 24px;border-radius:999px;text-decoration:none;
+  font-size:15px;font-weight:600;transition:.2s;
+}
+.primary{background:linear-gradient(135deg,#6ea8fe,#a78bfa);color:#0a0e20}
+.ghost{border:1px solid rgba(255,255,255,.15);color:#e8ecf8;background:rgba(255,255,255,.04)}
+.btn:active{transform:scale(.97)}
+section{padding:72px 0}
+.label{font-size:12px;letter-spacing:2px;color:#6ea8fe;font-weight:700;margin-bottom:8px}
+h2{font-size:clamp(24px,5vw,34px);margin-bottom:18px}
+p.desc{color:#9aa3bd;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.card{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);
+  border-radius:16px;padding:20px;
+}
+.card h3{font-size:17px;margin:8px 0}
+.card p{font-size:14px;color:#9aa3bd}
+.icon{font-size:26px}
+.contact a{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 18px;margin-top:12px;border-radius:14px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);
+  color:#e8ecf8;text-decoration:none;
+}
+.contact small{display:block;color:#9aa3bd;font-size:12px}
+footer{
+  border-top:1px solid rgba(255,255,255,.08);
+  padding:28px 0;text-align:center;color:#8b93ad;font-size:13px;
+}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">👋 欢迎来到我的个人主页</div>
+    <h1>我是张三<br>全栈开发者</h1>
+    <p class="sub">喜欢把想法变成能运行的东西。专注网页开发、自动化脚本与界面设计。</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">看看项目</a>
+      <a class="btn ghost" href="#contact">联系我</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="label">ABOUT</div>
+    <h2>关于我</h2>
+    <p class="desc">你好，我是张三，一名热爱技术与设计的开发者。平时喜欢折腾网页动效、小工具和自动化脚本。</p>
+    <p class="desc">我相信好的产品既要能跑，也要好看。目前主要关注前端动画、自动化办公和轻量级全栈应用。</p>
+    <div class="cards">
+      <div class="card"><div class="icon">💻</div><h3>前端开发</h3><p>HTML / CSS / JavaScript / 响应式布局</p></div>
+      <div class="card"><div class="icon">⚙️</div><h3>自动化</h3><p>Python 脚本、数据处理、批量任务</p></div>
+      <div class="card"><div class="icon">🎨</div><h3>界面设计</h3><p>深色主题、动效、移动端体验</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="label">PROJECTS</div>
+    <h2>项目</h2>
+    <div class="cards">
+      <div class="card"><div class="icon">🌌</div><h3>动态星空页</h3><p>Canvas 星空、视差、流星、手机触摸交互。</p></div>
+      <div class="card"><div class="icon">📊</div><h3>Excel 自动统计</h3><p>Python 批量处理表格并生成报表。</p></div>
+      <div class="card"><div class="icon">📝</div><h3>个人博客</h3><p>Markdown 静态博客，暗色主题。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div 班级="标签">联系</div>
+    <h2>联系我</h2>
+    <一个 href="mailto:hello@example.com"><跨度>📧</跨度><div><强>邮箱</强><小的>hello@example.com</小的></div></一个>
+    <一个 href="https://github.com/yourname" 目标="_空白" rel="noopener"><跨度>🐙</跨度><div><强>GitHub</强><小的>github.com/yourname</小的></div></一个>
+    <一个 href="#"><跨度>💬</跨度><div><强>微信</强><小的>your-wechat</小的></div></一个>
+  </div>
+</部分>
+
+<页脚>© 2026 张三 · 用代码和热爱搭建</页脚>
+
+<脚本>
+(() => {
+  Const 帆布 = 文档.getElementById('天空');
+Const CTX=帆布.getContext('2d')；
+  让 W, H, DPR, 星星 = [], 流星 = [], BG;
+  Const 精灵 = [210, 200, 265, 45].地图(色调 => {
+    Const c = 文档.createElement('画布'); c.宽度 = c.高度 = 64;
+const g=c.getContext('2d')；
+Const RG=g.createRadialGradient(32，32，0，32，32，32)；
+RG.addColorStop(0，'HSLA(${色调}，55%，96%，1)')；
+RG.addColorStop(.25，'hsla(${色调}，55%，88%，.6)')；
+RG.addColorStop(1，'hsla(${色调}，55%，70%，0)')；
+g.fillStyle=RG；g.fillRect(0，0，64，64)；
+    返回 c;
+  });
+
+  功能 调整大小(){
+DPR=数学.最小值(devicePixelRatio||1，2)；
+W=内部宽度；H=内部高度；
+帆布.宽度=W*DPR；帆布.高度=H*DPR；
+CTX.setTransform(DPR，0，0，DPR，0，0)；
+BG=CTX.createLinearGradient(0，0，0，H)；
+BG.addColorStop(0，'#070b1c')；
+BG.addColorStop(.6，'#05070f')；
+BG.addColorStop(1，'#0a0e20')；
+    const数'RGBA(190，225，255，CTX.strokeStyle=G；ctx.线宽=2；ctx.strokeStyle=G；CTX.线宽=2；.strokeStyle=G；ctx。线宽=2；ctx.strokeStyle=G；CTX。线宽=2；.strokeStyle=G；ctx。线宽=2；ctx.strokeStyle=G；CTX。线宽=2；.strokeStyle=G；ctx。线宽=2；ctx.strokeStyle=g；CTX。线宽=2；)'数学')；g.addColorStop(0，'rgba(255，255，255，${一个})')；G(宽*高/2200)；rgba(255，255，255，${一个})')；G(宽*高/2200)；
+</超文本标记语言>/超文本标记语言>/超文本标记语言>/超文本标记语言>/超文本标记语言>/超文本标记语言>/超文本标记语言>/超文本标记语言>星星 = 数组.从……起({长度: 数数}, () => {
+Constd=数学.随机()；
+      返回 {
+        x: 数学.随机()*W, y: 数学.随机()*H,
+        r: .4 + d*1.4, d,
+        一个: .25 + 数学.随机()*.75,
+s：.6+数学.随机()*2.5，
+        p: 数学.随机()*数学.Pi*2,
+        IMG: 精灵[数学.随机()*4|0]
+      };
+    });
+  }
+
+  功能 产卵流星(){
+Const左=数学.随机()< .5;
+    Const x = 左 ? -80 + 数学.随机()*W*.5 : W*.5 + 数学.随机()*W*.5;
+    Const y = -100 + 数学.随机()*H*.3;
+    Const SP = 500 + 数学.随机()*350;Const SP = 500 + 数学.随机()*350;
+Const Ang=左？.5+数学.随机()*.3：数学.Pi-.5-数学.随机()*.3；Const Ang = 左 ? .5 + 数学.随机()*.3 : 数学.Pi - .5 - 数学.随机()*.3;
+流星.推({x，y，VX：数学Cos(Ang)*SP，Vy：数学.罪恶(Ang)*sp，len:90+数学.随机()*100，生活：0，最大值：.9+数学.随机()*.6}；流星.推({x,y,VX:数学.Cos(Ang)*SP,Vy:数学.罪恶(Ang)*SP,Len:90+数学.随机()*100,生活:0,最大值:.9+数学.随机()*.6});
+  }
+
+  让 最后的 = 性能.现在(), 山 = 0, 钔 = 2;让 最后的 = 性能.现在(), 山 = 0, 钔 = 2;
+函数循环){功能 循环播放(现在){){功能 循环播放(现在){
+ConstDT=数学.最小值((现在-最后的)/1000，.05)；最后一个=现在；常数DT=数学.最小值((现在-最后的)/1000, .05); 最后的 = 现在;=数学.最小值((现在-最后的)/1000，.05)；最后一个=现在；常数DT=数学.最小值((现在-最后的)/1000, .05); 最后的 = 现在;
+常数t=现在/1000；常数t = 现在/1000;=现在/1000；常数t = 现在/1000;
+
+CTX.填充样式=BG；ctx.fillRect(0，0，W，H)；ctx.fillStyle=BG；CTX.fillRect(0，0，W，H)；.fillStyle=BG；ctx.fillRect(0，0，W，H)；ctx.fillStyle=BG；CTX.fillRect(0，0，W，H)；
+
+为(恒颗星){为 (Consts ……的 星星){(恒颗星){为 (Consts ……的 星星){
+Const一个=s.一个*(.55+.45*数学.罪恶(t*S.S+s.p))；常数一个 = s.一个 * (.55 + .45*数学.罪恶(t*s.s + s.p));=s.一个*(.55+.45*数学.罪恶(t*S.S+s.p))；常数一个 = s.一个 * (.55 + .45*数学.罪恶(t*s.s + s.p));)；常数一个 = s.一个 * (.55 + .45*数学.罪恶(t*s.s + s.p));
+常数大小=s.r*6；常数尺寸==s.r*6;.r*6;=s.r*6；常数尺寸==s.r*6；.r*6；
+CTX.globalAlpha=a；ctx.globalAlpha = 一个;.globalAlpha=a；ctx.globalAlpha = 一个;.globalAlpha=a；ctx.globalAlpha = 一个;.globalAlpha=a；ctx.globalAlpha = 一个;
+CTX.drawImage(s.IMG，s.x-大小/2，s.y-大小/2，大小，大小)；ctx.drawImage(s.IMG, s.x - 尺寸/2, s.y - 尺寸/2, 尺寸, 尺寸);.drawImage(s.IMG，s.x-大小/2，s.y-大小/2，大小，大小)；ctx.drawImage(s.IMG, s.x - 尺寸/2, s.y - 尺寸/2, 尺寸, 尺寸);.drawImage(s.IMG，s.x-大小/2，s.y-大小/2，大小，大小)；ctx.drawImage(s.IMG, s.x - 尺寸/2, s.y - 尺寸/2, 尺寸, 尺寸);.drawImage(s.IMG，s.x-大小/2，s.y-大小/2，大小，大小)；ctx.drawImage(s.IMG, s.x - 尺寸/2, s.y - 尺寸/2, 尺寸, 尺寸);
+    }
+CTX.globalAlpha=1；CTX.GlobalAlpha=1；.globalAlpha=1；CTX.GlobalAlpha=1；.globalAlpha=1；CTX.GlobalAlpha=1；.globalAlpha=1；CTX.GlobalAlpha=1；
+
+山+=DT；mt += DT;+=DT；mt += DT;+=DT；mt += DT;+=DT；mt += DT;
+如果(山>钔){山=0；md=1.6+数学.随机()*3；spawnMeteor()；}如果 (山 > 钔){ 山 = 0; 钔 = 1.6 + 数学.随机()**3；spawnMeteor()；}; 产卵流星(); }产卵流星(); }(山>钔){山=0；md=1.6+数学.随机()*3；spawnMeteor()；}如果 (山 > 钔){ 山 = 0; 钔 = 1.6 + 数学.随机()**3；spawnMeteor()；}; 产卵流星(); }产卵流星(); }(山>钔){山=0；md=1.6+数学.随机()*3；spawnMeteor()；}如果 (山 > 钔){ 山 = 0; 钔 = 1.6 + 数学.随机()**3；spawnMeteor()；}; 产卵流星(); }产卵流星(); }(山>钔){山=0；md=1.6+数学.随机()*3；spawnMeteor()；}如果 (山 > 钔){ 山 = 0; 钔 = 1.6 + 数学.随机()**3；spawnMeteor()；}; 产卵流星(); }产卵流星(); }
+
+为(设i=流星。长度-1；i>=0；i--){为 (让 我 =流星.长度-1; 我 >= 0; 我--){(设i=流星。长度-1；i>=>=0；我--){为 (让 我 =流星.长度-1; 我 >= 0; 我--){(设i=流星。长度-1；i>=0；i--){为 (让 我 =流星.长度-1; 我 >= 0; 我--){(设i=流星。长度-1；i>=>=0；我--){为 (让 我 =流星.长度-1; 我 >= 0; 我--){(设i=流星。长度-1；i>=0；i--){为 (让 我 =流星.长度-1; 我 >= 0; 我--){(设i=流星。长度-1；i>=>=0；我--){为 (让 我 =流星.长度-1; 我 >= 0; 我--){(设i=流星。长度-1；i>=0；i--){为 (让 我 =流星.长度-1; 我 >= 0; 我--){(设i=流星。长度-1；i>=>=0；我--){为 (让 我 =流星.长度-1; 我 >= 0; 我--){(让 我 =流星.长度-1; 我 >= 0; 我--){(设i=流星。长度-1；i>=0；i--){为 (让 我 =流星.长度-1; 我 >= 0; 我--){(设i=流星。长度-1；i>=>=0；我--){为 (让 我 =流星.长度-1; 我 >= 0; 我--){
+常数m=流星[我]；常数米 = 流星[我];=流星[我]；常数米 = 流星[我];=流星[我]；常数米 = 流星[我];=流星[我]；常数米 = 流星[我]; =流星[我]；常数米 = 流星[我];=流星[我]；常数米 = 流星[我];=流星[我]；常数米 = 流星[我];=流星[我]；常数米 = 流星[我];
+米.x+=米.VX*DT；m.y+=米.Vy*DT；m.生活+=DT；m.x += 米.VX*DT; 米.y += 米.Vy*DT; 米.生活 += DT;.x+=米.VX*DT；m.y+=米.Vy*DT；m.生活+=DT；m.x += 米.VX*DT; 米.y += 米.Vy*DT; 米.生活 += DT;.x+=米.VX*DT；m.y+=米.Vy*DT；m.生活+=DT；m.x += 米.VX*DT; 米.y += 米.Vy*DT; 米.生活 += DT;.x+=米.VX*DT；m.y+=米.Vy*DT；m.生活+=DT；m.x += 米.VX*DT; 米.y += 米.Vy*DT; 米.生活 += DT;.x+=米.VX*DT；m.y+=米.Vy*DT；m.生活+=DT；m.x += 米.VX*DT; 米.y += 米.Vy*DT; 米.生活 += DT;.x+=米.VX*DT；m.y+=米.Vy*DT；m.生活+=DT；m.x += 米.VX*DT; 米.y += 米.Vy*DT; 米.生活 += DT;.x+=米.VX*DT；m.y+=米.Vy*DT；m.生活+=DT；m.x += 米.VX*DT; 米.y += 米.Vy*DT; 米.生活 += DT;.x+=米.VX*DT；m.y+=米.Vy*DT；m.生活+=DT；m.x += 米.VX*DT; 米.y += 米.Vy*DT; 米.生活 += DT;
+如果(米.生活>米.最大值||米.x>W+200||米.y>H+200){流星.拼接(i，1)；continue；}如果 (米.生活 > 米.最大值 || 米.x > W+200 || 米.y > H+200){ 流星.拼接(我,1); 继续; }(米.生活>米.最大值||米.x>W+200||米.y>H+200){流星.拼接(i，1)；continue；}如果 (米.生活 > 米.最大值 || 米.x > W+200 || 米.y > H+200){ 流星.拼接(我,1); 继续; }(米.生活>米.最大值||米.x>W+200||米.y>H+200){流星.拼接(i，1)；continue；}如果 (米.生活 > 米.最大值 || 米.x > W+200 || 米.y > H+200){ 流星.拼接(我,1); 继续; }(米.生活>米.最大值||米.x>W+200||米.y>H+200){流星.拼接(i，1)；continue；}如果 (米.生活 > 米.最大值 || 米.x > W+200 || 米.y > H+200){ 流星.拼接(我,1); 继续; }(米.生活>米.最大值||米.x>W+200||米.y>H+200){流星.拼接(i，1)；continue；}如果 (米.生活 > 米.最大值 || 米.x > W+200 || 米.y > H+200){ 流星.拼接(我,1); 继续; }(米.生活>米.最大值||米.x>W+200||米.y>H+200){流星.拼接(i，1)；continue；}如果 (米.生活 > 米.最大值 || 米.x > W+200 || 米.y > H+200){ 流星.拼接(我,1); 继续; }(米.生活>米.最大值||米.x>W+200||米.y>H+200){流星.拼接(i，1)；continue；}如果 (米.生活 > 米.最大值 || 米.x > W+200 || 米.y > H+200){ 流星.拼接(我,1); 继续; }(米.生活>米.最大值||米.x>W+200||米.y>H+200){流星.拼接(i，1)；continue；}如果 (米.生活 > 米.最大值 || 米.x > W+200 || 米.y > H+200){ 流星.拼接(我,1); 继续; }
+constn=数学。ypot(米.VX，m.Vy)；常数n=数学.海波(米.VX，大麦汁)；=CTX.ypot(米.VX，m.Vy)；常数n=数学.海波(米.VX，大米Vy)；=数学。ypot(米.VX，m.Vy)；常数n=数学.海波(米.VX，大麦汁)；=CTX.ypot(米.VX，m.Vy)；常数n=数学.海波(米.VX，大米Vy)；=数学。ypot(米.VX，m.Vy)；常数n=数学.海波(米.VX，大麦汁)；=CTX.ypot(米.VX，m.Vy)；常数n=数学.海波(米.VX，大米Vy)；=数学。ypot(米.VX，m.Vy)；常数n=数学.海波(米.VX，大麦汁)；=CTX.ypot(米.VX，m.Vy)；常数n=数学.海波(米.VX，大米Vy)；
+ConstTX=米.x-米.VX/n*米.Len，ty=米.y-米.Vy/n*米.Len；constTX=米.x-米.VX/n*米.Len，泰=米.y-米.Vy/n*米.Len；=大米x米.VX/n*米.Len，ty=米.y-米.Vy/n*米.Len；constTX=米.x-米.VX/n*米.Len，泰=米.y-米.Vy/n*米.Len；=大米x米.VX/n*米.Len，ty=米.y-米.Vy/n*米.Len；constTX=米.x-米.VX/n*米.Len，泰=米.y-米.Vy/n*米.Len；=大米x米.VX/n*米.Len，ty=米.y-米.Vy/n*米.Len；constTX=米.x-米.VX/n*米.Len，泰=米.y-米.Vy/n*米.Len；=大米x米.VX/n*米.Len，ty=米.y-米.Vy/n*米.Len；constTX=米.x-米.VX/n*米.Len，泰=米.y-米.Vy/n*米.Len；=大米x米.VX/n*米.Len，ty=米.y-米.Vy/n*米.Len；constTX=米.x-米.VX/n*米.Len，泰=米.y-米.Vy/n*米.Len；=大米x米.VX/n*米.Len，ty=米.y-米.Vy/n*米.Len；constTX=米.x-米.VX/n*米.Len，泰=米.y-米.Vy/n*米.Len；=大米x米.VX/n*米.Len，ty=米.y-米.Vy/n*米.Len；constTX=米.x-米.VX/n*米.Len，泰=米.y-米.Vy/n*米.Len；
+Const一个=数学.罪恶(米.生活/米.最大值*数学.Pi)；常数一个 = 数学.罪恶(米.生活/米.最大值*数学.Pi);=数学.罪恶(米.生活/米.最大值*数学.Pi)；常数一个 = 数学.罪恶(米.生活/米.最大值*数学.Pi);=数学.罪恶(米.生活/米.最大值*数学.Pi)；常数一个 = 数学.罪恶(米.生活/米.最大值*数学.Pi);=数学.罪恶(米.生活/米.最大值*数学.Pi)；常数一个 = 数学.罪恶(米.生活/米.最大值*数学.Pi);=数学.罪恶(米.生活/米.最大值*数学.Pi)；常数一个 = 数学.罪恶(米.生活/米.最大值*数学.Pi);=数学.罪恶(米.生活/米.最大值*数学.Pi)；常数一个 = 数学.罪恶(米.生活/米.最大值*数学.Pi);=数学.罪恶(米.生活/米.最大值*数学.Pi)；常数一个 = 数学.罪恶(米.生活/米.最大值*数学.Pi);=数学.罪恶(米.生活/米.最大值*数学.Pi)；常数一个 = 数学.罪恶(米.生活/米.最大值*数学.Pi);
+Constg=CTX.createLinearGradient(米。X，m.y，tx，ty)；常数G=CTX.createLinearGradient(米.X，m.y，tx，ty)；=CTX.createLinearGradient(</剧本>.x，大米y，TX，泰)；=CTX.createLinearGradient(米.X，m.y，tx，ty)；常数G=CTX.createLinearGradient(米.X，m.y，tx，ty)； = CTX.createLinearGradient(</剧本>.x，德克萨斯州米市泰)；CTX.createLinearGradient(</剧本>.x，大米y，TX，泰)；=CTX.createLinearGradient(米.X，m.y，tx，ty)；常数G=CTX.createLinearGradient(米.X，m.y，tx，ty)； = CTX.createLinearGradient(</剧本>.x，德克萨斯州米市泰)；=CTX.createLinearGradient(米.X，m.y，tx，ty)；常数G=CTX.createLinearGradient(=CTX.createLinearGradient(米.X，m.y，tx，ty)；常数G=CTX.createLinearGradient(米.X，m.y，tx，ty)； = CTX.createLinearGradient(</剧本>.x，大米y，TX，泰)；=CTX.createLinearGradient(米.X，m.y，tx，ty)；常数G=CTX.createLinearGradient(米.X，m.y，tx，ty)； = CTX.createLinearGradient(</剧本>.x，德克萨斯州米市泰)；CTX.createLinearGradient(</剧本>.x，大米y，TX，泰)；=CTX.createLinearGradient(米.X，m.y，tx，ty)；常数G=CTX.createLinearGradient(米.X，m.y，tx，ty)； = CTX.createLinearGradient(</剧本>.x，德克萨斯州米市泰)；=CTX.createLinearGradient(米.X，m.y，tx，ty)；常数G=CTX.米.X，m.y，tx，ty)； = CTX.createLinearGradient(</剧本>.x，大米y，TX，泰)；=CTX.createLinearGradient(米.X，m.y，tx，ty)；常数G=CTX.createLinearGradient(米.X，m.y，tx，ty)； = CTX.createLinearGradient(</剧本>.x，德克萨斯州米市泰)；CTX.createLinearGradient(</剧本>.x，大米y，TX，泰)；=CTX.createLinearGradient(米.X，m.y，tx，ty)；常数G=CTX.createLinearGradient(米.X，m.y，tx，ty)； = CTX.createLinearGradient(</剧本>.x，德克萨斯州米市泰)；(米.X，m.y，tx，ty)； = CTX.createLinearGradient(</剧本>.x，大米y，TX，泰)；=CTX.createLinearGradient(米.X，m.y，tx，ty)；常数G=CTX.createLinearGradient(米.X，m.y，tx，ty)； = CTX.createLinearGradient(</剧本>.x，德克萨斯州米市泰)；CTX.createLinearGradient(</剧本>.x，大米y，TX，泰)；=CTX.createLinearGradient(米.X，m.y，tx，ty)；常数G=CTX.createLinearGradient(米.X，m.y，tx，ty)； = CTX.createLinearGradient(</剧本>.x，德克萨斯州米市泰)；
+g.addColorStop(0，'rgba(255，255，255，${a})'RGBA255，255，255，${一个})')；g.addColorStop(0,`rgba(255,255,255,${一个})`);.addColorStop(0，'RGBA(255，255，255，${一个})')；g.addColorStop(0,`rgba(255,255,255,${一个})`);.addColorStop(0,`rgba(255,255,255,${一个})`);.addColorStop(0，'RGBA(255，255，255，${一个})')；g.addColorStop(0,`rgba(255,255,255,${一个})`);.g.addColorStop(1，'RGBA(190，225，255，0)')；g.addColorStop(1,'RGBA(190,225,255,0)');.addColorStop(1，‘rgba190，225，255，0)')；g.addColorStop(1,'RGBA(190,225,255,0)')；)；g.addColorStop(1，'RGBA(190，.addColorStop(0，'RGBA(255，255，255，${一个})'RGBA255，255，255，${a})')；g.addColorStop(0,`rgba(255,255,255,${一个})`);.addColorStop(0，'rgba(255，255，255，${a})')；g.addColorStop(0,`rgba(255,255,255,${一个})`);.addColorStop(0,`rgba(255,255,255,${一个})`);.addColorStop(0，'rgba(255，255，255，${a})')；g.addColorStop(0,`rgba(255,255,255,${一个})`);.g.addColorStop(1，'rgba(190，225，255，0)')；g.addColorStop(1,'rgba(190,225,255,0)');.addColorStop(1，‘rgba190，225，255，0)')；g.addColorStop(1,'RGBA(190,225,255,0)')；)；g.addColorStop(1，'RGBA(190,.addColorStop(0，'rgba(255，255，255，${a})'RGBA255，255，255，${一个})')；g.addColorStop(0,`rgba(255,255,255,${一个})`);.addColorStop(0，'RGBA(255，255，255，${一个})')；g.addColorStop(0,`rgba(255,255,255,${一个})`);.addColorStop(0,`rgba(255,255,255,${一个})`);.addColorStop(0，'RGBA(255，255，255，${一个})')；g.addColorStop(0,`rgba(255,255,255,${一个})`);.g.addColorStop(1，'RGBA(190，225，255，0)')；g.addColorStop(1,'RGBA(190,225,255,0)');.addColorStop(1，‘rgba190，225，255，0)')；g.addColorStop(1,'RGBA(190,225,255,0)')；)；g.225,255,0)');.addColorStop(1，'RGBA(190，225，255，0)')；g.addColorStop(1,'RGBA(190,225,255,0)');.addColorStop(1，‘rgba190，225，255，0)')；g.addColorStop(1,'RGBA(190,225,255,0)')；)；g.beginPath(1，'RGBA(190,225,255,CTX.strokeStyle=G；ctx.线宽=2；ctx.strokeStyle=G；CTX.线宽=2；.strokeStyle=G；ctx.线宽=2；ctx.strokeStyle=G；CTX.线宽=2；.strokeStyle=G；c(0，'RGBA(255，255，255，${一个})'RGBA255，255，255，${a})')；g.addColorStop(0,`rgba(255,255,255,${一个})`);.addColorStop(0，'rgba(255，255，255，${a})')；g.addColorStop(0,`rgba(255,255,255,${一个})`);.addCo(1，'RGBA(190,225,255,0)');.addColorStop(1，'rgba(190，225，255，0)')；g.addColorStop(1,'rgba(190,225,255,0)');.addColorStop(1，‘rgba190，225，255，0)')；g.addColorStop(1,'RGBA(190,225,255,0)')；)；g.beginPath(1，'RGBA(190,225,255,CTX.strokeStyle=G；ctx.线宽=2；ctx。strokeStyle=G；CTX.线宽=2；.strokeStyle=G；ctx.线宽=2；ctx。strokeStyle=G；CTX.线宽=2；.strokeStyle=G；c(0，‘rgba(255，255，255，${一个})'RGBA255，255，255，${一个})')；g.addColorStop(0,`rgba(255,255,255,${一个})`);.addColorStop(0，'rgba(255，255，255，$lorStop(0,`rgba(255,255,255,${一个})`);.addColorStop(0，'RGBA(255，255，255，${一个})')；g.addColorStop(0，'rgba(255，255，255，${一个})')；一个})')；g.addColorStop(0,`rgba(255,255,255,${一个})`);.addColorStop(0,`rgba(255,255,255,${一个})`);.addColorStop(0，'rgba(255，255，255，${a})')；g.addColorStop(0,`rgba(255,255,255,${一个})`);
+g.addColorStop(1，'rgba(addColorStop(1，190，225，255，0)')；g.addColorStop(1,'rgba(190,225,255,0)');.addColorStop(1，‘rgba190，225，255，0)')；g.addColorStop(1,'RGBA(190,225,255,0)')；)；g.addColorStop(1，'RGBA(190,225,255,0)');.addColorStop(1，'RGBA(190，225，255，0)')；g.addColorStop(1,'RGBA(190,225,255,0)');.addColorStop(1，‘rgba190，225，255，0)')；g.addColorStop(1,'RGBA(190,225,255,0)')；)；g.beginPath(1，'RGBA(190，225，255，CTX.strokeStyle=G；ctx.线宽=2；ctx.strokeStyle=G；CTX.线宽=2；.strokeStyle=G；ctx.线宽=2；ctx.strokeStyle=G；CTX.线宽=2；.strokeStyle=G；c)；g.addColorStop(1，'RGBA(190,225,255,0)');.addColorStop(1，‘rgba190，225，255，0)')；g.addColorStop(1,'RGBA(190,225,255,0)')；)；g.addColorStop(1，'RGBA(190,225,255,0)');.addColorStop(1，'rgba(190，225，255，0)')；g.addColorStop(1,'rgba(190,225,255,0)');.addColorStop(1，‘rgba190，225，255，0)')；g.addColorStop(1,'RGBA(190,225,255,0)')；)；g.tx.线宽=2；ctx.strokeStyle=G；CTX.线宽=2；.strokeStyle=G；ctx.线宽=2；ctx.strokeStyle=g；CTX.线宽=2；)')；(1，'RGBA(190，225，255，CTX.strokeStyle=G；ctx.线宽=2；ctx.strokeStyle=G；CTX.线宽=2；.strokeStyle=G；ctx。线宽=2；ctx.strokeStyle=G；CTX。线宽=2；.strokeStyle=G；ctx。线宽=2；ctx.strokeStyle=G；CTX。线宽=2；.strokeStyle=G；ctx。线宽=2；ctx.strokeStyle=g；CTX。线宽=2；)')；
+CTX
+CTX微风()；.beginPath()；ctx.moveto(米。X，m.y)；ctx.lineTo(TX，ty)；ctx.中风()；ctx.beginPath()；CTX.moveto(米.x，米.y)；CTX.lineTo(TX，泰)；CTX.微风()；.beginPath()；ctx.moveto(米.X，m.y)；ctx.lineTo(TX，ty)；ctx.中风()；ctx.beginPath()；CTX.moveto(米.x，米.y)；CTX.lineTo(TX，泰)；CTX.微风()；.beginPath()；ctx.moveto(米.X，m.y)；ctx.lineTo(TX，ty)；ctx.中风()；ctx.beginPath()；CTX.moveto(米.x，米.y)；CTX.lineTo(TX，泰)；CTX.中风()；
+    }
+
+requestAnimationFrame(循环)；requestAnimationFrame(循环播放)；(循环)；requestAnimationFrame(循环播放)；(循环)；requestAnimationFrame(循环播放)；(循环)；requestAnimationFrame(循环播放)；
+  }
+
+'调整大小'
+调整大小()；调整大小();()；调整大小();()；调整大小();()；调整大小();
+requestAnimationFrame(循环)；requestAnimationFrame(循环播放)；(循环)；requestAnimationFrame(循环播放)；(循环)；requestAnimationFrame(循环播放)；(循环)；requestAnimationFrame(循环播放)；
+})();
+<
+<
+<
