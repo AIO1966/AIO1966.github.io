@@ -118,7 +118,6 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 0;text-align:cent
 
 <audio id="bgm" src="music.mp3" loop preload="metadata"></audio>
 <button id="bgm-btn" aria-label="播放或暂停音乐">🎵</button>
-
 <script>
 /* ================= 音乐控制 ================= */
 (() => {
@@ -137,40 +136,61 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 0;text-align:cent
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) audioCtx = new AC();
     }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
     return audioCtx;
   }
 
   function playNote() {
     const ctx = audioCtx;
-    if (!ctx || ctx.state === 'suspended') return;
+    if (!ctx) return;
 
-    const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
-    const freq = notes[Math.floor(Math.random() * notes.length)];
+    if (ctx.state === 'suspended') {
+      ctx.resume().then(playNote).catch(() => {});
+      return;
+    }
+
+    const chords = [
+      [261.63, 329.63, 392.00],
+      [293.66, 369.99, 440.00],
+      [329.63, 415.30, 493.88],
+      [220.00, 277.18, 329.63]
+    ];
+    const chord = chords[Math.floor(Math.random() * chords.length)];
     const now = ctx.currentTime;
 
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now);
+    chord.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
 
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.055, now + 0.18);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+      osc.type = idx === 0 ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
 
-    osc.connect(gain);
-    gain.connect(ctx.destination);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.14 / (idx + 1), now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
 
-    osc.start(now);
-    osc.stop(now + 2.8);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + 2.4);
+    });
   }
 
   function startAmbient() {
     const ctx = ensureCtx();
     if (!ctx) return;
-    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-    playNote();
+
+    if (ctx.state === 'suspended') {
+      ctx.resume().then(() => playNote()).catch(() => {});
+    } else {
+      playNote();
+    }
+
     clearInterval(ambTimer);
-    ambTimer = setInterval(playNote, 900);
+    ambTimer = setInterval(playNote, 1400);
   }
 
   function stopAmbient() {
@@ -185,8 +205,7 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 0;text-align:cent
   }
 
   btn.addEventListener('click', async () => {
-    const ctx = ensureCtx();
-    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+    ensureCtx();
 
     if (isPlaying) {
       bgm.pause();
